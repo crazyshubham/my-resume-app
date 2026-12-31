@@ -95,41 +95,10 @@ export default function ResumeUploadSection({ setExtractedSkills, setIsLoading, 
         setExtractedSkills([]);
         toast({ title: "No Skills Found", description: "The AI could not extract any skills from the resume. This might be due to the file's content or format. Please ensure your resume is clear and primarily text-based. PDF or TXT files work best." });
       }
-    } catch (error) {
-      console.error("Skill extraction error object:", error); // Log the raw error object for debugging
-
-      let detailedErrorMessage = "An unknown error occurred during skill extraction.";
-      let toastDescription = `Could not extract skills. This may be due to file content, format, or an internal AI processing issue. Please try a different file or ensure it's a standard PDF, TXT, JPG, PNG, or WEBP.`;
-
-      if (error instanceof Error) {
-        detailedErrorMessage = error.message;
-        // Check if the error message is the generic server component error
-        if (detailedErrorMessage.includes("An error occurred in the Server Components render")) {
-          detailedErrorMessage = "The server encountered an issue processing the file."; // More user-friendly
-          toastDescription = "The server had trouble processing your file. This can happen with very complex files or unsupported internal structures. Please try a simpler PDF or a plain text (.txt) file.";
-        } else {
-          toastDescription = `Extraction failed: ${detailedErrorMessage}. Please check the file and try again. PDF or TXT files are recommended.`;
-        }
-      } else if (typeof error === 'string') {
-        detailedErrorMessage = error;
-        toastDescription = `Extraction failed: ${detailedErrorMessage}. Please check the file and try again.`;
-      } else if (error && typeof error === 'object' && 'message' in error && typeof (error as any).message === 'string') {
-        detailedErrorMessage = (error as any).message;
-        if (detailedErrorMessage.includes("An error occurred in the Server Components render")) {
-            detailedErrorMessage = "The server encountered an issue processing the file.";
-            toastDescription = "The server had trouble processing your file. This can happen with very complex files or unsupported internal structures. Please try a simpler PDF or a plain text (.txt) file.";
-        } else {
-            toastDescription = `Extraction failed: ${detailedErrorMessage}. Please check the file and try again. PDF or TXT files are recommended.`;
-        }
-      }
-      
-      setError(`Skill extraction failed: ${detailedErrorMessage}.`);
-      toast({
-        title: "Extraction Failed",
-        description: toastDescription,
-        variant: "destructive",
-        duration: 7000, // Longer duration for error messages
-      });
+    } catch {
+      const message = 'Could not extract skills. Check the file or try again later.';
+      setError(message);
+      toast({title: 'Extraction failed', description: message, variant: 'destructive'});
       setExtractedSkills([]);
     } finally {
       setIsLoading(false);
@@ -146,7 +115,7 @@ export default function ResumeUploadSection({ setExtractedSkills, setIsLoading, 
           <CardTitle className="text-2xl">Upload Your Resume</CardTitle>
         </div>
         <CardDescription>
-          Upload your resume file (max {MAX_FILE_SIZE / (1024 * 1024)}MB). 
+          Extract Skills sends your document to Google Gemini. Remove sensitive details first. Upload your resume file (max {MAX_FILE_SIZE / (1024 * 1024)}MB).
           For best skill extraction, use <strong>PDF</strong> or <strong>plain text (.txt)</strong> files.
           JPEG, PNG, and WEBP images are also accepted but may be less effective for resumes.
         </CardDescription>
