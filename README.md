@@ -1,6 +1,6 @@
 # SkillScraper
 
-A modern Next.js + Firebase starter for extracting and visualizing key skills from uploaded resumes. Built with TypeScript, Tailwind CSS, shadcn/ui, and GenKit for AI-powered skill parsing.
+A modern Next.js application for extracting and visualizing key skills from uploaded resumes. Built with TypeScript, Tailwind CSS, shadcn/ui, and GenKit for AI-powered skill parsing.
 
 ---
 
@@ -26,10 +26,7 @@ A modern Next.js + Firebase starter for extracting and visualizing key skills fr
 
 ## 🚀 Demo
 
-> _Link to live demo (if deployed)_  
-> https://your-domain.com
-
----
+Run the local demo at http://localhost:9002 after setup. No hosted demo is configured here.
 
 ## ✨ Features
 
@@ -49,7 +46,7 @@ A modern Next.js + Firebase starter for extracting and visualizing key skills fr
 - **State & Forms**: React Hook Form + Zod Validators  
 - **AI Integration**: GenKit (`@genkit-ai/next`, `@genkit-ai/googleai`)  
 - **Charts**: Recharts  
-- **Serverless Backend**: Firebase Authentication & Firestore (optional)  
+- **Backend**: Next.js server actions
 - **Dev Environment**: Nix (`.idx/dev.nix`)  
 
 ---
@@ -67,8 +64,8 @@ A modern Next.js + Firebase starter for extracting and visualizing key skills fr
 ### 1. Clone the repo
 
 ```bash
-git clone https://github.com/yourusername/skill-scraper.git
-cd skill-scraper
+git clone https://github.com/crazyshubham/my-resume-app.git
+cd my-resume-app
 ```
 
 ### 2. Install Dependencies
@@ -87,22 +84,13 @@ yarn
 Create a \`.env.local\` at project root and add:
 
 \`\`\`bash
-# Next.js
-NEXT_PUBLIC_APP_URL=http://localhost:3000
+GEMINI_API_KEY=replace_with_server_side_key
+GEMINI_MODEL=gemini-3.5-flash-lite
+```
 
-# Firebase
-NEXT_PUBLIC_FIREBASE_API_KEY=your_api_key
-NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=your_project.firebaseapp.com
-NEXT_PUBLIC_FIREBASE_PROJECT_ID=your_project
-NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=your_project.appspot.com
-NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=your_sender_id
-NEXT_PUBLIC_FIREBASE_APP_ID=your_app_id
-
-# GenKit / AI API
-GENKIT_API_KEY=your_genkit_api_key
-\`\`\`
-
-> _You can find sample variables in \`docs/blueprint.md\` and configure via Firebase Console._  
+Keep the key server-side. The extraction flow does not require Firebase.
+Only submit documents you can share with Google Gemini. Use synthetic data for testing.
+Supported formats are PDF, TXT, JPEG, PNG and WebP (5 MiB maximum). Export DOCX to PDF first.
 
 ### 4. Run Locally
 
@@ -112,7 +100,15 @@ npm run dev
 yarn dev
 \`\`\`
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+Run offline checks with Node.js 22:
+
+```sh
+npm run typecheck
+node --import tsx --test src/ai/resume-validation.test.ts src/ai/flows/skill-extraction.test.ts
+npm run build
+```
+
+Open [http://localhost:9002](http://localhost:9002) in your browser.
 
 ---
 
@@ -183,7 +179,7 @@ This project is licensed under the **MIT License**. See [LICENSE](./LICENSE) for
 
 ## 📬 Contact
 
-- **Author**: Your Name – [@yourhandle](https://twitter.com/yourhandle)  
-- **Repo**: [github.com/yourusername/skill-scraper](https://github.com/yourusername/skill-scraper)  
+- **Author**: Shubham Upadhyay
+- **Repo**: [github.com/crazyshubham/my-resume-app](https://github.com/crazyshubham/my-resume-app)
 
 Feel free to open issues or discussion threads for questions and feature requests. Happy coding! 🚀
